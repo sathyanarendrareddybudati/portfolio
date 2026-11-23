@@ -48,3 +48,6 @@ coverage/
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Standalone Profile Repo
+sathyanarendrareddybudati-profile-repo/
