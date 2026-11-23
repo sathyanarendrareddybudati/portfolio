@@ -3,80 +3,118 @@ import { Terminal as TerminalIcon, Sparkles, Send, CornerDownLeft, Play, Globe }
 import { sound } from '../utils/sound';
 import { useLanguage } from '../context/LanguageContext';
 
+const VALID_COMMANDS = [
+  'whoami', 'about', 'experience', 'skills', 'projects', 
+  'github', 'education', 'resume', 'contact', 'status', 'deploy', 'docker ps', 'help', 'clear'
+];
+
 export default function DevOpsConsole({ onResumeOpen }) {
   const { lang, toggleLanguage, t } = useLanguage();
   const [history, setHistory] = useState([
-    { type: 'sys', text: 'SATYA_OS v3.2 (x86_64-apple-darwin-paris)' },
-    { type: 'sys', text: 'Cloud Node: Paris (FR) • Type a command or tap a quick chip below.' },
+    { type: 'sys', text: 'SATYA_OS v3.5 (x86_64-apple-darwin-paris)' },
+    { type: 'sys', text: 'Type a command, use TAB for autocomplete, or UP/DOWN arrows for history.' },
   ]);
   const [input, setInput] = useState('');
+  const [commandHistory, setCommandHistory] = useState([]);
+  const [historyPointer, setHistoryPointer] = useState(-1);
   const terminalEndRef = useRef(null);
 
   useEffect(() => {
     terminalEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [history]);
 
-  const quickCommands = ['deploy', 'docker ps', 'status', 'skills', 'projects', 'resume', 'lang', 'clear'];
+  const quickCommands = [
+    'whoami', 'about', 'experience', 'skills', 'projects', 
+    'github', 'education', 'resume', 'deploy', 'contact', 'clear'
+  ];
 
   const executeCommand = (rawCmd) => {
     const cmd = rawCmd.trim().toLowerCase();
     if (!cmd) return;
 
     sound.playClick();
-    const newHistory = [...history, { type: 'user', text: `satya@cloud-ops:~$ ${rawCmd}` }];
+    
+    // Store in command history
+    setCommandHistory((prev) => [rawCmd, ...prev]);
+    setHistoryPointer(-1);
+
+    const newHistory = [...history, { type: 'user', text: `satya@developer-terminal:~$ ${rawCmd}` }];
 
     switch (cmd) {
       case 'help':
         newHistory.push({
           type: 'output',
-          text: `AVAILABLE COMMANDS:
-  • whoami     - Display candidate credentials & Paris mobility
-  • status     - Real-time cloud infrastructure telemetry
-  • skills     - Full technology stack by architecture layer
-  • projects   - Showcase of verified production case studies
-  • exp        - Career timeline (Zippee, Careers360, ISEP Paris)
-  • docker ps  - List running containerized microservices
-  • deploy     - Run automated CI/CD pipeline simulation
-  • resume     - Open in-browser PDF curriculum vitae
-  • lang       - Toggle between English and French
-  • contact    - Direct communication channels (Paris, FR)
-  • clear      - Clear terminal console screen`
+          text: `AVAILABLE TERMINAL COMMANDS:
+  • whoami      - Quick developer bio, roles & Paris mobility
+  • about       - Professional background & current technical interests
+  • experience  - Career timeline (Zippee, Careers360 metrics)
+  • skills      - Technology stack across Frontend, Backend, DevOps & DB
+  • projects    - Key verified production systems & architecture
+  • github      - Live GitHub telemetry & repository statistics
+  • education   - MSc at ISEP Paris & B.Tech at LPU credentials
+  • resume      - Open official curriculum vitae PDF modal
+  • contact     - Direct email, phone, location & communication channels
+  • status      - Real-time cloud nodes, API latency & availability
+  • docker ps   - List active containerized microservices
+  • deploy      - Simulated CI/CD GitHub Actions rolling update
+  • clear       - Clear terminal console screen`
         });
         break;
 
       case 'whoami':
         newHistory.push({
           type: 'output',
-          text: `CANDIDATE DOSSIER:
-• Name:      Budati Satya Narendra Reddy
-• Education: Master of Science in Computer Science @ ISEP Paris (2025–2027)
-• Bachelor:  B.Tech in Computer Science @ Lovely Professional University (2019–2023)
-• Roles:     Full Stack Developer • Backend Engineer • DevOps & Cloud Architect
-• Mobility:  Ivry-sur-Seine (Paris Area), France • Open for Alternance / Stage / CDI`
+          text: `DEVELOPER IDENTITY:
+• Name:       Budati Satya Narendra Reddy
+• Roles:      Full Stack Developer • Backend Architect • DevOps Engineer
+• Education:  Master of Science in Computer Science @ ISEP Paris (2025–2027)
+• Bachelor:   B.Tech in Computer Science @ Lovely Professional University (2019–2023)
+• Location:   Ivry-sur-Seine (Paris Area), France
+• Contract:   Open for Alternance / Stage de fin d'études / CDI`
         });
         break;
 
-      case 'status':
+      case 'about':
         newHistory.push({
           type: 'output',
-          text: `CLOUD INFRASTRUCTURE TELEMETRY:
-• Host Node:        Netlify Global Edge (Paris Region)
-• Primary Cluster:  AWS ECS / Kubernetes (prod-k8s-paris)
-• API Response:     14ms (P99 < 85ms)
-• Service Uptime:   99.9% (Continuous Monitoring)
-• Active Database:  Redis 7.0 + Elasticsearch 8.x + PostgreSQL
-• Webhook Pipeline: Celery Distributed Workers Active`
+          text: `ABOUT SATYA NARENDRA:
+Full Stack and DevOps Engineer with 2+ years of professional production experience.
+Specialized in bridging high-throughput microservices (Django, FastAPI, Node.js) with reactive frontends (React) and resilient containerized pipelines (Docker, Kubernetes on AWS).
+
+CURRENT TECHNICAL INTERESTS:
+• Event-driven microservice architectures & asynchronous webhook consumers
+• Distributed consensus protocols, Kafka/Redis queue partitioning & idempotency
+• Automated CI/CD pipelines & zero-downtime rolling Kubernetes updates
+• AI agentic orchestration & full-stack LLM tool integrations`
+        });
+        break;
+
+      case 'experience':
+        newHistory.push({
+          type: 'output',
+          text: `PROFESSIONAL EXPERIENCE:
+[1] Zippee — Full Stack Developer (Jul 2023 – Jul 2025)
+    • 10+ brand integrations with Shopify, Easyecomm & Loginext
+    • -35% order turnaround time | 99.9% service availability
+    • Real-time WhatsApp webhook pipeline (+60% response rate)
+    • 15+ REST APIs & Multi-brand role-based merchant portal
+    • CI/CD with Docker & Kubernetes container orchestration
+
+[2] Careers360 — Backend Developer Intern (Dec 2022 – Jun 2023)
+    • Django REST & NestJS microservices serving 100K+ monthly visits
+    • Elasticsearch cluster indexing 500+ schools (-45% query latency)
+    • High-throughput institution profile API (<100ms response)`
         });
         break;
 
       case 'skills':
         newHistory.push({
           type: 'output',
-          text: `ENGINEERING STACK:
-• FRONTEND:   React.js, JavaScript, Tailwind CSS, Framer Motion, HTML5/CSS3
-• BACKEND:    Python, Django, Django REST, FastAPI, Node.js, Nest.js
-• DEVOPS:     Docker, Kubernetes, GitHub Actions CI/CD, AWS (S3, Lambda, ECS)
-• DATA & DB:  PostgreSQL, MySQL, MongoDB, Elasticsearch, Redis 7.0, Celery`
+          text: `CORE TECHNICAL ARSENAL:
+• FRONTEND:   React.js, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS
+• BACKEND:    Python, Django, FastAPI, Node.js, NestJS
+• DEVOPS:     Docker, Kubernetes, GitHub Actions CI/CD, AWS (ECS, S3, Lambda)
+• DATABASES:  MySQL, MongoDB, Elasticsearch, Redis 7.0, Celery Queues`
         });
         break;
 
@@ -84,23 +122,76 @@ export default function DevOpsConsole({ onResumeOpen }) {
         newHistory.push({
           type: 'output',
           text: `VERIFIED PRODUCTION PROJECTS:
-[01] E-Commerce Sync Engine (Zippee)      - -35% latency, 10+ brands, Shopify & WMS
-[02] Real-Time WhatsApp Webhooks (Zippee)  - +60% response rate, COD payout reconciliation
-[03] School Discovery Engine (Careers360) - Elasticsearch cluster, -45% query latency
-[04] High-Throughput Microservice (C360)  - NestJS/Mongo, sub-100ms, 10K+ req/day
-[05] Merchant Dashboard & RBAC (Zippee)   - 15+ REST APIs, JWT Auth, 20+ operators
-[06] Cloud CI/CD & Kubernetes             - Rolling deployments, -50% downtime`
+• [01] E-Commerce Integration Platform (Shopify, WMS, TMS sync, -35% latency)
+• [02] Real-Time WhatsApp Webhook Pipeline (Celery + Redis, +60% response rate)
+• [03] Location-Aware School Discovery Engine (Elasticsearch, 500+ schools, -45% latency)
+• [04] High-Throughput Profile Microservice (NestJS + Mongo, sub-100ms, 10K+ req/day)
+• [05] Multi-Brand Merchant Dashboard (15+ REST APIs, RBAC, 20+ operators)
+• [06] Cloud CI/CD & Kubernetes Pipeline (-50% deployment downtime)`
         });
         break;
 
-      case 'exp':
+      case 'github':
         newHistory.push({
           type: 'output',
-          text: `CAREER TIMELINE:
-• Full Stack Developer @ Zippee (Jul 2023 – Jul 2025)
-  - E-commerce Shopify integrations, WhatsApp real-time webhooks, Docker/K8s CI/CD
-• Backend Developer Intern @ Careers360 (Dec 2022 – Jun 2023)
-  - Django REST, NestJS, Elasticsearch search acceleration, MySQL queries`
+          text: `GITHUB TELEMETRY:
+• Profile:        https://github.com/sathyanarendrareddybudati
+• Public Repos:   47+ repositories
+• Primary Stacks: JavaScript, Python, Java, PHP
+• Key Repos:      portfolio, CampaignOS, zookeeper-like-system, pinterest_backend
+• Member Since:   2021`
+        });
+        break;
+
+      case 'education':
+        newHistory.push({
+          type: 'output',
+          text: `ACADEMIC CREDENTIALS:
+• Master of Science in Computer Science (2025 – 2027)
+  Institution: ISEP Paris (Grande École d'ingénieurs)
+  Location:    Paris, France
+  Focus:       Distributed systems, cloud architectures, microservices & AI
+
+• Bachelor of Technology in Computer Science (2019 – 2023)
+  Institution: Lovely Professional University
+  Location:    India
+  Focus:       Data structures, algorithms, databases, web engineering`
+        });
+        break;
+
+      case 'resume':
+        if (onResumeOpen) {
+          onResumeOpen();
+        } else {
+          window.open('/BSatya_Resume.pdf', '_blank');
+        }
+        newHistory.push({
+          type: 'output',
+          text: 'Opening verified curriculum vitae modal: BSatya_Resume.pdf ...'
+        });
+        break;
+
+      case 'contact':
+        newHistory.push({
+          type: 'output',
+          text: `DIRECT COMMUNICATION:
+• Email:    satyareddy0608@gmail.com
+• Phone:    +33 759054637
+• Location: Ivry-sur-Seine (Paris Area), France
+• LinkedIn: linkedin.com/in/satyanarendra-reddy-b505aa192/
+• GitHub:   github.com/sathyanarendrareddybudati`
+        });
+        break;
+
+      case 'status':
+        newHistory.push({
+          type: 'output',
+          text: `LIVE CLOUD TELEMETRY:
+• Node:             Netlify Edge (Paris Region)
+• Cluster:          AWS ECS / Kubernetes (prod-k8s-paris)
+• API Response:     14ms average
+• Service Uptime:   99.9% SLA
+• Queue Engine:     Celery + Redis 7.0 Active`
         });
         break;
 
@@ -118,7 +209,7 @@ c559812401ba   react-portal-ui:v3    Up 14 days     0.0.0.0:3000->80/tcp`
       case 'deploy':
         newHistory.push({
           type: 'output',
-          text: `[GITHUB ACTIONS] Triggered deploy to production...
+          text: `[GITHUB ACTIONS] Deploy pipeline initiated...
 > Running pytest & linter suite... [PASSED 48/48 tests]
 > Multi-stage Docker build: ghcr.io/satya/cloud-core:latest...
 > Pushing container image to AWS ECR... [SUCCESS]
@@ -127,40 +218,6 @@ c559812401ba   react-portal-ui:v3    Up 14 days     0.0.0.0:3000->80/tcp`
 DEVOPS DEPLOYMENT SUCCESSFUL IN 1.84s!`
         });
         sound.playAccess();
-        break;
-
-      case 'lang':
-      case 'fr':
-      case 'en':
-        toggleLanguage();
-        newHistory.push({
-          type: 'output',
-          text: `Language toggled to: ${lang === 'EN' ? 'FRANÇAIS' : 'ENGLISH'}`
-        });
-        break;
-
-      case 'contact':
-        newHistory.push({
-          type: 'output',
-          text: `CONTACT CHANNELS:
-• EMAIL:    satyareddy0608@gmail.com
-• PHONE:    +33 759054637
-• LOCATION: Ivry-sur-Seine (Paris Area), France
-• LINKEDIN: linkedin.com/in/satyanarendra-reddy-b505aa192/
-• GITHUB:   github.com/sathyanarendrareddybudati`
-        });
-        break;
-
-      case 'resume':
-        if (onResumeOpen) {
-          onResumeOpen();
-        } else {
-          window.open('/BSatya_Resume.pdf', '_blank');
-        }
-        newHistory.push({
-          type: 'output',
-          text: 'Opening verified curriculum vitae: BSatya_Resume.pdf ...'
-        });
         break;
 
       case 'clear':
@@ -180,6 +237,43 @@ DEVOPS DEPLOYMENT SUCCESSFUL IN 1.84s!`
   };
 
   const handleKeyDown = (e) => {
+    // Autocomplete on Tab
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const current = input.trim().toLowerCase();
+      if (!current) return;
+      const match = VALID_COMMANDS.find((c) => c.startsWith(current));
+      if (match) {
+        setInput(match);
+      }
+      return;
+    }
+
+    // Up Arrow for History
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (commandHistory.length === 0) return;
+      const nextPointer = Math.min(historyPointer + 1, commandHistory.length - 1);
+      setHistoryPointer(nextPointer);
+      setInput(commandHistory[nextPointer]);
+      return;
+    }
+
+    // Down Arrow for History
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (historyPointer > 0) {
+        const nextPointer = historyPointer - 1;
+        setHistoryPointer(nextPointer);
+        setInput(commandHistory[nextPointer]);
+      } else if (historyPointer === 0) {
+        setHistoryPointer(-1);
+        setInput('');
+      }
+      return;
+    }
+
+    // Execute on Enter
     if (e.key === 'Enter') {
       executeCommand(input);
     }
@@ -193,13 +287,13 @@ DEVOPS DEPLOYMENT SUCCESSFUL IN 1.84s!`
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 relative z-10 px-2">
         <p className="text-[10px] sm:text-xs font-mono font-bold tracking-[0.25em] text-red-500 uppercase mb-2">
-          {t.console.tag}
+          {lang === 'FR' ? 'CLI DÉVELOPPEUR' : 'DEVELOPER CLI INTERFACE'}
         </p>
         <h2 className="text-2xl sm:text-4xl md:text-5xl font-black font-display tracking-tight text-white uppercase inline-block relative">
-          {t.console.title}<span className="text-red-500">.</span>
+          INTERACTIVE TERMINAL<span className="text-red-500">.</span>
         </h2>
         <p className="text-neutral-400 text-xs sm:text-sm mt-2 font-mono">
-          {t.console.subtitle}
+          {lang === 'FR' ? 'Tapez une commande, utilisez [TAB] pour l\'autocomplétion ou cliquez sur un raccourci.' : 'Type a command, use [TAB] to autocomplete, or click a shortcut chip below.'}
         </p>
       </div>
 
@@ -213,13 +307,13 @@ DEVOPS DEPLOYMENT SUCCESSFUL IN 1.84s!`
             <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
             <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
             <span className="text-xs font-mono text-neutral-400 ml-2 hidden sm:inline">
-              satya@paris-cloud-node: ~ (zsh)
+              satya@developer-terminal: ~ (zsh / bash)
             </span>
           </div>
 
           <div className="flex items-center gap-2 text-[10px] font-mono text-red-400">
             <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-            <span>INTERACTIVE CLI</span>
+            <span>SHELL v3.5</span>
           </div>
         </div>
 
@@ -238,7 +332,7 @@ DEVOPS DEPLOYMENT SUCCESSFUL IN 1.84s!`
         </div>
 
         {/* Terminal Screen / Output Body */}
-        <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm h-72 sm:h-80 overflow-y-auto space-y-2 text-slate-300">
+        <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm h-72 sm:h-84 overflow-y-auto space-y-2 text-slate-300">
           {history.map((item, idx) => (
             <div key={idx} className="leading-relaxed">
               {item.type === 'sys' && (
@@ -269,14 +363,14 @@ DEVOPS DEPLOYMENT SUCCESSFUL IN 1.84s!`
         {/* Terminal Input Bar */}
         <div className="p-3 sm:p-4 bg-black/80 border-t border-red-500/20 flex items-center gap-2">
           <span className="text-red-500 font-mono text-xs sm:text-sm shrink-0 font-bold">
-            satya@cloud-ops:~$
+            satya@terminal:~$
           </span>
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Type 'help' or tap a chip above..."
+            placeholder="Type 'help', 'github', 'skills' or use TAB to autocomplete..."
             className="flex-1 bg-transparent border-none outline-none font-mono text-xs sm:text-sm text-white placeholder-neutral-600"
           />
           <button

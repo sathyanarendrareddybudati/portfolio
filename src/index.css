@@ -133,3 +133,65 @@
     linear-gradient(90deg, rgba(239, 68, 68, 0.05) 1px, transparent 1px);
   background-size: 50px 50px;
 }
+
+/* Light Theme Adaptations */
+html.light-theme,
+html.light-theme body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html.light-theme .cyber-glass {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(239, 68, 68, 0.25);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+}
+
+html.light-theme h1,
+html.light-theme h2,
+html.light-theme h3,
+html.light-theme h4,
+html.light-theme h5 {
+  color: #0f172a;
+}
+
+html.light-theme .text-white {
+  color: #0f172a !important;
+}
+
+html.light-theme .text-slate-300,
+html.light-theme .text-neutral-400,
+html.light-theme .text-neutral-300 {
+  color: #334155 !important;
+}
+
+html.light-theme .text-neutral-500 {
+  color: #64748b !important;
+}
+
+html.light-theme .bg-black\/40,
+html.light-theme .bg-black\/50,
+html.light-theme .bg-black\/60,
+html.light-theme .bg-black\/70,
+html.light-theme .bg-black\/80,
+html.light-theme .bg-neutral-950,
+html.light-theme .bg-\[\#090a0f\],
+html.light-theme .bg-\[\#0c0c14\],
+html.light-theme .bg-\[\#0c0d12\] {
+  background-color: rgba(241, 245, 249, 0.95) !important;
+  color: #0f172a;
+}
+
+html.light-theme .border-white\/10,
+html.light-theme .border-white\/\[0\.08\],
+html.light-theme .border-white\/\[0\.06\],
+html.light-theme .border-white\/\[0\.05\],
+html.light-theme .border-white\/\[0\.04\] {
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+html.light-theme .btn-cyber-secondary {
+  background: #ffffff;
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #0f172a;
+}

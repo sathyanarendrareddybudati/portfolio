@@ -4,11 +4,13 @@ const translations = {
   EN: {
     nav: {
       home: 'HOME',
-      projects: 'PROJECTS',
-      about: 'ABOUT',
+      about: 'ABOUT ME',
       experience: 'EXPERIENCE',
-      services: 'SERVICES',
       skills: 'SKILLS',
+      projects: 'PROJECTS',
+      github: 'GITHUB',
+      education: 'EDUCATION',
+      services: 'SERVICES',
       contact: 'CONTACT',
       resume: 'RESUME',
     },
@@ -95,11 +97,13 @@ const translations = {
   FR: {
     nav: {
       home: 'ACCUEIL',
-      projects: 'PROJETS',
       about: 'À PROPOS',
       experience: 'PARCOURS',
-      services: 'SERVICES',
       skills: 'COMPÉTENCES',
+      projects: 'PROJETS',
+      github: 'GITHUB',
+      education: 'FORMATION',
+      services: 'SERVICES',
       contact: 'CONTACT',
       resume: 'CV (PDF)',
     },
