@@ -2,20 +2,30 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Check, ArrowRight, Code, Database, Cloud, Zap, Globe } from 'lucide-react';
 import { sound } from '../utils/sound';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Services() {
+  const { lang, t } = useLanguage();
   const [expandedIndex, setExpandedIndex] = useState(0);
 
   const services = [
     {
       id: '01',
-      title: 'Full-Stack Web Applications',
-      tag: 'POPULAR',
+      title: lang === 'FR' ? 'Applications Web Full-Stack' : 'Full-Stack Web Applications',
+      tag: lang === 'FR' ? 'POPULAIRE' : 'POPULAR',
       icon: Code,
-      rate: 'Starting at €1,500',
-      timeline: '2–4 Weeks',
-      summary: 'End-to-end production web applications with React frontend, scalable Django/Node backend, and responsive UI.',
-      deliverables: [
+      rate: lang === 'FR' ? 'À partir de 1 500 €' : 'Starting at €1,500',
+      timeline: lang === 'FR' ? '2 à 4 semaines' : '2–4 Weeks',
+      summary: lang === 'FR'
+        ? 'Applications web de production clés en main : frontend React réactif, backend Django/Node évolutif et architecture soignée.'
+        : 'End-to-end production web applications with React frontend, scalable Django/Node backend, and responsive UI.',
+      deliverables: lang === 'FR' ? [
+        'Interface réactive et interactive React / Tailwind',
+        'Backend d\'APIs RESTful sécurisées (Django/FastAPI/Node)',
+        'Architecture et modélisation de base de données (PostgreSQL/MySQL)',
+        'Authentification, gestion des rôles (RBAC) et sessions JWT',
+        'Conteneurisation Docker prête pour le déploiement cloud'
+      ] : [
         'Interactive React / Next.js responsive UI',
         'Secure RESTful or GraphQL API backend (Django/FastAPI/Node)',
         'Database architecture & schema migration (PostgreSQL/MySQL)',
@@ -25,13 +35,21 @@ export default function Services() {
     },
     {
       id: '02',
-      title: 'Cloud DevOps & CI/CD Pipelines',
+      title: lang === 'FR' ? 'DevOps Cloud & Pipelines CI/CD' : 'Cloud DevOps & CI/CD Pipelines',
       tag: 'CORE',
       icon: Cloud,
-      rate: 'Starting at €1,200',
-      timeline: '1–2 Weeks',
-      summary: 'Infrastructure as Code, Dockerization, Kubernetes orchestration, and automated zero-downtime GitHub Actions pipelines.',
-      deliverables: [
+      rate: lang === 'FR' ? 'À partir de 1 200 €' : 'Starting at €1,200',
+      timeline: lang === 'FR' ? '1 à 2 semaines' : '1–2 Weeks',
+      summary: lang === 'FR'
+        ? 'Infrastructure as Code, conteneurisation Docker, orchestration Kubernetes et pipelines GitHub Actions sans interruption de service.'
+        : 'Infrastructure as Code, Dockerization, Kubernetes orchestration, and automated zero-downtime GitHub Actions pipelines.',
+      deliverables: lang === 'FR' ? [
+        'Conteneurisation de plateformes multi-services avec Docker & Compose',
+        'Orchestration de pods Kubernetes, déploiements et configuration d\'ingrès',
+        'Configuration d\'infrastructure AWS (ECS, S3, Lambda, RDS, sécurité IAM)',
+        'Pipelines de tests, linting et déploiement automatisés GitHub Actions',
+        'Surveillance de la disponibilité et contrats SLA 99.9%'
+      ] : [
         'Containerization of multi-service platforms with Docker & Compose',
         'Kubernetes pod orchestration, deployments, and ingress configuration',
         'AWS infrastructure setup (ECS, S3, Lambda, RDS, IAM security)',
@@ -41,60 +59,60 @@ export default function Services() {
     },
     {
       id: '03',
-      title: 'Backend APIs & High-Speed Databases',
+      title: lang === 'FR' ? 'APIs Backend & Optimisation Base de Données' : 'Backend APIs & High-Speed Databases',
       tag: 'BACKEND',
       icon: Database,
-      rate: 'Starting at €1,000',
-      timeline: '1–3 Weeks',
-      summary: 'Microservices with sub-100ms response times, Elasticsearch indexing, Redis caching, and database query optimization.',
-      deliverables: [
-        'FastAPI, Django REST Framework, or Nest.js microservices',
-        'Elasticsearch cluster setup for sub-second geospatial search',
-        'Redis caching layers and in-memory queue management',
-        'Query optimization cutting database load by 30-50%',
-        'Comprehensive Swagger / OpenAPI documentation'
+      rate: lang === 'FR' ? 'À partir de 1 000 €' : 'Starting at €1,000',
+      timeline: lang === 'FR' ? '1 à 3 semaines' : '1–3 Weeks',
+      summary: lang === 'FR'
+        ? 'Microservices à latence sub-100ms, indexation Elasticsearch, mise en cache Redis et accélération des requêtes SQL.'
+        : 'Microservices with sub-100ms response times, Elasticsearch indexing, Redis caching, and database query optimization.',
+      deliverables: lang === 'FR' ? [
+        'Architecture de microservices haute capacité avec FastAPI, Django REST ou NestJS',
+        'Indexation et recherche plein texte géospatiale avec Elasticsearch',
+        'Couches de cache Redis en mémoire réduisant la charge de la base de données',
+        'Indexation avancée MySQL/PostgreSQL et audit des requêtes lentes',
+        'Documentation d\'API interactive OpenAPI / Swagger'
+      ] : [
+        'High-capacity microservices with FastAPI, Django REST, or NestJS',
+        'Elasticsearch cluster indexing and full-text faceted queries',
+        'Redis in-memory caching layers reducing database load',
+        'MySQL & PostgreSQL index tuning and slow-query remediation',
+        'Comprehensive OpenAPI / Swagger specification documentation'
       ]
     },
     {
       id: '04',
-      title: 'Webhook Pipelines & E-Commerce Integrations',
-      tag: 'INTEGRATIONS',
+      title: lang === 'FR' ? 'Intégrations E-Commerce & Automatisation Webhooks' : 'E-Commerce Integrations & Webhooks',
+      tag: 'AUTOMATION',
       icon: Zap,
-      rate: 'Starting at €1,100',
-      timeline: '1–2 Weeks',
-      summary: 'Real-time webhook pipelines for Shopify, Easyecomm, Loginext, and automated WhatsApp notification bots.',
-      deliverables: [
-        'Two-way Shopify, Loginext, and Easyecomm order synchronization',
-        'Real-time WhatsApp business order status notifications',
-        'Cash-on-Delivery (COD) capture and verification webhooks',
-        'Celery & Redis asynchronous queue workers with exponential retry',
-        'Webhook signature validation and idempotency handling'
-      ]
-    },
-    {
-      id: '05',
-      title: 'Interactive 3D Web & Cyberpunk Portfolios',
-      tag: 'CREATIVE',
-      icon: Globe,
-      rate: 'Starting at €1,400',
-      timeline: '2–3 Weeks',
-      summary: 'Bespoke, cinematic websites with Three.js canvas particles, glassmorphism, glowing neons, and custom sound effects.',
-      deliverables: [
-        'Custom WebGL / Canvas interactive particle & nebula system',
-        'Ultra-sleek cyberpunk glassmorphism and neon red accents',
-        'Synthesized Web Audio API sound effects (hover/click/access)',
-        'Smooth Framer Motion animations and 3D card tilts',
-        'Mobile-first responsive optimization and SEO readiness'
+      rate: lang === 'FR' ? 'À partir de 900 €' : 'Starting at €900',
+      timeline: lang === 'FR' ? '1 à 2 semaines' : '1–2 Weeks',
+      summary: lang === 'FR'
+        ? 'Synchronisation automatisée Shopify, WMS et transporteurs avec des pipelines webhooks ultra-résilients.'
+        : 'Automated Shopify, WMS, and TMS synchronization with resilient asynchronous webhook ingestion.',
+      deliverables: lang === 'FR' ? [
+        'Intégration d\'APIs Shopify (commandes, inventaires, catalogues)',
+        'Consommateurs de webhooks asynchrones avec Redis et files Celery',
+        'Mécanismes de clés d\'idempotence et reprises sur erreur garanties',
+        'Intégration de l\'API WhatsApp Business pour notifications clients en direct',
+        'Capture de paiements et réconciliation financière automatisée'
+      ] : [
+        'Shopify Admin API integration for real-time inventory and catalog sync',
+        'Asynchronous webhook consumers using Redis and Celery task queues',
+        'Idempotent ingestion guarantees with exponential backoff retries',
+        'WhatsApp Business API integration for live customer order tracking',
+        'Automated COD capture pipelines and transaction reconciliation'
       ]
     }
   ];
 
   return (
     <section id="services" className="relative py-14 sm:py-20 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-      {/* Background Section Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[700px] h-[320px] sm:h-[500px] bg-red-600/10 rounded-full blur-[110px] sm:blur-[160px] pointer-events-none" />
+      {/* Background glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[700px] h-[320px] sm:h-[450px] bg-red-600/10 rounded-full blur-[110px] pointer-events-none" />
 
-      {/* Header matching Reel Frame 013 & 015 */}
+      {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 relative z-10 px-2">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -102,7 +120,7 @@ export default function Services() {
           viewport={{ once: true }}
           className="text-[10px] sm:text-xs font-mono font-bold tracking-[0.25em] text-red-500 uppercase mb-2"
         >
-          WHAT I DO
+          {t.services.tag}
         </motion.p>
         <motion.h2
           initial={{ opacity: 0, y: 15 }}
@@ -111,134 +129,114 @@ export default function Services() {
           transition={{ delay: 0.1 }}
           className="text-3xl sm:text-5xl md:text-6xl font-black font-display tracking-tight text-white uppercase inline-block relative"
         >
-          SERVICES & PRICING<span className="text-red-500">.</span>
+          {t.services.title}<span className="text-red-500">.</span>
           <span className="block w-16 sm:w-20 h-1 bg-gradient-to-r from-red-600 to-rose-400 mx-auto mt-2 sm:mt-3 rounded-full shadow-neon-red-sm" />
         </motion.h2>
         <p className="text-neutral-400 text-xs sm:text-base mt-3 sm:mt-4 max-w-xl mx-auto">
-          Tailored engineering solutions for startups and enterprises. Clear timelines, production standards, and transparent delivery.
+          {lang === 'FR'
+            ? 'Services d\'ingénierie logicielle pour startups, scale-ups et entreprises à la recherche d\'applications performantes et fiables.'
+            : 'Production engineering offerings for teams needing high-performance web applications, resilient backend microservices, and automated cloud pipelines.'}
         </p>
       </div>
 
-      {/* Accordion / List matching Frame 015 */}
-      <div className="max-w-4xl mx-auto space-y-3 sm:space-y-4 relative z-10">
+      {/* Accordion List */}
+      <div className="max-w-4xl mx-auto space-y-4 relative z-10">
         {services.map((service, idx) => {
-          const isExpanded = expandedIndex === idx;
           const Icon = service.icon;
+          const isExpanded = expandedIndex === idx;
 
           return (
-            <div
+            <motion.div
               key={service.id}
-              className={`rounded-xl sm:rounded-2xl cyber-glass border transition-all duration-300 overflow-hidden ${
-                isExpanded 
-                  ? 'border-red-500/50 shadow-neon-red bg-[#100d14]/85' 
-                  : 'border-white/[0.08] hover:border-red-500/30'
-              }`}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.1 }}
+              className="rounded-2xl cyber-glass border border-white/[0.08] hover:border-red-500/40 transition-all overflow-hidden"
             >
-              {/* Row Header */}
+              {/* Accordion Header */}
               <button
                 onClick={() => {
                   sound.playClick();
-                  setExpandedIndex(isExpanded ? null : idx);
+                  setExpandedIndex(isExpanded ? -1 : idx);
                 }}
-                onMouseEnter={() => sound.playHover()}
-                className="w-full p-4 sm:p-6 flex items-center justify-between gap-3 sm:gap-4 text-left focus:outline-none"
+                className="w-full p-4 sm:p-6 flex items-center justify-between text-left focus:outline-none"
               >
-                <div className="flex items-center gap-3 sm:gap-6">
-                  {/* Number 01, 02... */}
-                  <span className="text-xl sm:text-3xl font-black font-mono text-neutral-500 shrink-0">
-                    {service.id}
-                  </span>
-
-                  {/* Icon */}
-                  <div className={`p-2 sm:p-2.5 rounded-xl border shrink-0 transition-colors ${
-                    isExpanded 
-                      ? 'bg-red-500/20 border-red-500/50 text-red-400' 
-                      : 'bg-white/[0.03] border-white/[0.08] text-neutral-300'
-                  }`}>
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
+                    <Icon className="w-5 h-5" />
                   </div>
-
-                  {/* Title & Tag */}
                   <div>
-                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                      <h3 className="text-sm sm:text-xl font-bold font-display text-white">
-                        {service.title}
-                      </h3>
-                      {service.tag && (
-                        <span className="inline-block text-[8px] sm:text-[10px] font-mono font-bold px-1.5 py-0.2 sm:px-2 sm:py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/30">
-                          {service.tag}
-                        </span>
-                      )}
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-mono text-neutral-500 font-bold">
+                        {service.id}
+                      </span>
+                      <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
+                        {service.tag}
+                      </span>
                     </div>
-                    <p className="text-[10px] sm:text-xs text-neutral-400 font-mono mt-0.5">
-                      {service.timeline}
-                    </p>
+                    <h3 className="text-base sm:text-lg font-bold font-display text-white">
+                      {service.title}
+                    </h3>
                   </div>
                 </div>
 
-                {/* Right rate badge & Chevron */}
-                <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-                  <div className="text-right hidden sm:block font-mono">
-                    <span className="text-xs text-neutral-400 block">ESTIMATE</span>
-                    <span className="text-sm font-bold text-red-400">{service.rate}</span>
+                <div className="flex items-center gap-3">
+                  <div className="hidden sm:block text-right font-mono">
+                    <div className="text-xs font-bold text-white">{service.rate}</div>
+                    <div className="text-[10px] text-neutral-400">{service.timeline}</div>
                   </div>
-
-                  <div className={`p-1.5 sm:p-2 rounded-full border border-white/10 transition-transform duration-300 ${
-                    isExpanded ? 'rotate-180 bg-red-500 text-white border-red-400' : 'text-neutral-400'
-                  }`}>
-                    <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  </div>
+                  <ChevronDown
+                    className={`w-5 h-5 text-red-400 transition-transform duration-300 ${
+                      isExpanded ? 'rotate-180' : ''
+                    }`}
+                  />
                 </div>
               </button>
 
-              {/* Expanded details */}
+              {/* Accordion Expanded Body */}
               <AnimatePresence>
                 {isExpanded && (
                   <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="px-4 pb-5 pt-1 sm:px-6 sm:pb-6 sm:pt-2 border-t border-white/[0.05]"
+                    className="overflow-hidden border-t border-white/[0.06] bg-black/40 px-4 sm:px-6 py-4 sm:py-5"
                   >
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4 sm:mb-5">
+                    <p className="text-xs sm:text-sm text-neutral-300 mb-4 leading-relaxed">
                       {service.summary}
                     </p>
 
-                    <div className="mb-4 sm:mb-6">
-                      <h4 className="text-[10px] sm:text-xs font-mono font-bold tracking-wider text-red-400 uppercase mb-2.5 sm:mb-3">
-                        KEY DELIVERABLES:
+                    <div className="space-y-2 mb-5">
+                      <h4 className="text-[10px] sm:text-xs font-mono font-bold text-red-400 uppercase tracking-wider">
+                        {lang === 'FR' ? 'LIVRABLES CLÉS' : 'KEY DELIVERABLES'}
                       </h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-                        {service.deliverables.map((del, dIdx) => (
-                          <div key={dIdx} className="flex items-start gap-2 text-xs sm:text-sm text-neutral-300">
-                            <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-500 shrink-0 mt-0.5" />
-                            <span>{del}</span>
-                          </div>
-                        ))}
-                      </div>
+                      {service.deliverables.map((item, dIdx) => (
+                        <div key={dIdx} className="flex items-start gap-2 text-xs text-slate-300">
+                          <Check className="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 sm:pt-4 border-t border-white/10">
-                      <div className="font-mono text-xs text-neutral-300">
-                        <span className="text-neutral-500">ESTIMATE: </span>
-                        <span className="font-bold text-red-400">{service.rate}</span>
-                      </div>
-
+                    <div className="flex items-center justify-between pt-3 border-t border-white/[0.06]">
+                      <span className="text-xs font-mono text-neutral-400 sm:hidden">
+                        {service.rate} • {service.timeline}
+                      </span>
                       <a
                         href="#contact"
-                        onMouseEnter={() => sound.playHover()}
                         onClick={() => sound.playClick()}
-                        className="px-5 py-2.5 rounded-full text-xs font-mono font-bold btn-cyber-primary flex items-center justify-center gap-2 text-center"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-bold btn-cyber-primary"
                       >
-                        <span>DISCUSS THIS SERVICE</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <span>{lang === 'FR' ? 'DISCUTER DU PROJET' : 'REQUEST SERVICE'}</span>
+                        <ArrowRight className="w-3 h-3" />
                       </a>
                     </div>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+            </motion.div>
           );
         })}
       </div>
