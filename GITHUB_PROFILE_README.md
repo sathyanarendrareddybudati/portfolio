@@ -58,7 +58,7 @@ I am a **Full Stack Developer** and **DevOps Engineer** with **2+ years of profe
 <div align="center">
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=sathyanarendrareddybudati&show_icons=true&theme=tokyonight&hide_border=true&title_color=ef4444&icon_color=ef4444&text_color=94a3b8&bg_color=07070a" alt="Satya's GitHub Stats" width="48%" />
+  <img src="https://github-readme-stats.vercel.app/api?username=sathyanarendrareddybudatiapi?username=sathyanarendrareddybudati&show_icons=true&theme=show_icons=trueapi?username=sathyanarendrareddybudati&show_icons=true&theme=hide_rank=trueapi?username=sathyanarendrareddybudati&show_icons=true&theme=theme=tokyonight&hide_border=true&title_color=ef4444&icon_color=ef4444&text_color=94a3b8&bg_color=07070a" alt="Satya's GitHub Stats" width="48%" />
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=sathyanarendrareddybudati&layout=compact&theme=tokyonight&hide_border=true&title_color=ef4444&text_color=94a3b8&bg_color=07070a" alt="Top Languages" width="48%" />
 </p>
 
