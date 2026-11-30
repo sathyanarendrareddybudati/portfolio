@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { sound } from '../utils/sound';
 
-const STORAGE_KEY = 'satya_job_tracker_applications_v3';
+const STORAGE_KEY = 'satya_job_tracker_applications_v4';
 const PIN_KEY = 'satya_tracker_auth_pin_v1';
 const DEFAULT_PIN = '0608'; // Default PIN (from satyareddy0608@gmail.com)
 
@@ -20,7 +20,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Alternance / Full Stack Developer (APIs & Ecosystem)',
     contract: 'Alternance',
     location: 'Paris (1er), France • Hybrid',
-    status: 'Screening',
+    status: 'To Apply',
     appliedDate: '2026-11-20',
     followUpDate: '2026-12-05',
     salary: '€1,650 / month (Conventionné)',
@@ -34,7 +34,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Full-Stack Software Engineer (Agentic Commerce & APIs)',
     contract: 'Alternance',
     location: 'Paris (Station F - 13e) • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-28',
     followUpDate: '2026-12-10',
     salary: '€1,600 / month',
@@ -48,7 +48,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Engineer (Python / Node.js)',
     contract: 'CDI',
     location: 'Levallois-Perret / Paris • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-24',
     followUpDate: '2026-12-08',
     salary: '€50,000 – €55,000 / year',
@@ -62,7 +62,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Cloud Platform & DevOps Intern / Alternant',
     contract: 'Stage',
     location: 'Paris (9e), France',
-    status: 'Tech Interview',
+    status: 'To Apply',
     appliedDate: '2026-11-15',
     followUpDate: '2026-12-02',
     salary: '€1,800 / month',
@@ -76,7 +76,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Engineer (Python / Django)',
     contract: 'CDI',
     location: 'Paris (Station F) • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-29',
     followUpDate: '2026-12-12',
     salary: '€48,000 – €52,000 / year',
@@ -90,7 +90,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Fullstack Developer (Python / React)',
     contract: 'CDI',
     location: 'Paris (17e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-27',
     followUpDate: '2026-12-11',
     salary: '€46,000 – €52,000 / year',
@@ -104,7 +104,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Engineer - Microservices (Python / Go)',
     contract: 'CDI',
     location: 'Paris (9e), France',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-28',
     followUpDate: '2026-12-12',
     salary: '€52,000 / year',
@@ -118,7 +118,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend / Data Platform Engineer (Python / FastAPI)',
     contract: 'Alternance',
     location: 'Paris (8e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-26',
     followUpDate: '2026-12-10',
     salary: '€1,700 / month (Conventionné)',
@@ -132,7 +132,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Software Engineer (Node.js / Python / Microservices)',
     contract: 'CDI',
     location: 'Paris / Remote Across France',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-25',
     followUpDate: '2026-12-09',
     salary: '€48,000 – €54,000 / year',
@@ -146,7 +146,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Engineer - Platform & Product (Python / React)',
     contract: 'CDI',
     location: 'Paris / Full Remote France',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-29',
     followUpDate: '2026-12-13',
     salary: '€55,000 – €62,000 / year',
@@ -160,7 +160,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Engineer (Python / Django / Celery)',
     contract: 'Alternance',
     location: 'Paris (10e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-23',
     followUpDate: '2026-12-07',
     salary: '€1,650 / month',
@@ -174,7 +174,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Full Stack Developer (Python / React / E-commerce)',
     contract: 'Stage',
     location: 'Paris / Bordeaux • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-27',
     followUpDate: '2026-12-11',
     salary: '€1,600 / month',
@@ -188,7 +188,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Engineer (React / Node / Microservices)',
     contract: 'CDI',
     location: 'Paris / Montpellier, France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-22',
     followUpDate: '2026-12-06',
     salary: '€48,000 – €52,000 / year',
@@ -202,7 +202,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Ingénieur Études et Développement Logiciel Python / Cloud',
     contract: 'Alternance',
     location: 'Vélizy / Paris Region, France',
-    status: 'Screening',
+    status: 'To Apply',
     appliedDate: '2026-11-18',
     followUpDate: '2026-12-04',
     salary: '€1,600 – €1,750 / month',
@@ -216,7 +216,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Craft & Cloud Engineer (Python / FastAPI / Docker)',
     contract: 'CDI',
     location: 'Paris / Neuilly-sur-Seine, France',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-21',
     followUpDate: '2026-12-05',
     salary: '€45,000 – €50,000 / year',
@@ -230,7 +230,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Engineer Intern / Alternant (Python / Microservices / AWS)',
     contract: 'Stage',
     location: 'Issy-les-Moulineaux / Paris, France',
-    status: 'Screening',
+    status: 'To Apply',
     appliedDate: '2026-11-19',
     followUpDate: '2026-12-03',
     salary: '€1,600 / month',
@@ -244,7 +244,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Software Engineer (Python / Microservices)',
     contract: 'CDI',
     location: 'Paris (17e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-25',
     followUpDate: '2026-12-09',
     salary: '€48,000 – €54,000 / year',
@@ -258,7 +258,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Junior Infrastructure & Systems Engineer (Python / Kubernetes)',
     contract: 'CDI',
     location: 'Paris (1er), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-29',
     followUpDate: '2026-12-14',
     salary: '€55,000 – €65,000 / year',
@@ -272,7 +272,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Software Engineer (Python / Microservices)',
     contract: 'Stage',
     location: 'Paris (9e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-24',
     followUpDate: '2026-12-08',
     salary: '€1,650 / month',
@@ -286,7 +286,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Developer Python (Streaming & Content APIs)',
     contract: 'Alternance',
     location: 'Paris (9e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-22',
     followUpDate: '2026-12-06',
     salary: '€1,600 / month (Conventionné)',
@@ -300,7 +300,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Engineer - Order Processing & Supply Chain',
     contract: 'CDI',
     location: 'Saint-Denis / Paris, France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-26',
     followUpDate: '2026-12-10',
     salary: '€46,000 – €50,000 / year',
@@ -314,7 +314,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Engineer (Python / FastAPI / Microservices)',
     contract: 'CDI',
     location: 'Paris (2e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-27',
     followUpDate: '2026-12-11',
     salary: '€48,000 – €53,000 / year',
@@ -328,7 +328,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Développeur Full Stack (React / Python)',
     contract: 'Alternance',
     location: 'Bordeaux / Paris • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-21',
     followUpDate: '2026-12-05',
     salary: '€1,550 / month',
@@ -342,7 +342,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Cloud Platform & Backend Engineer (Docker / AWS)',
     contract: 'Stage',
     location: 'Lille / Paris • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-23',
     followUpDate: '2026-12-07',
     salary: '€1,500 / month',
@@ -356,7 +356,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Full-Stack Engineer (TypeScript / Python / AI Agents)',
     contract: 'CDI',
     location: 'Paris (Station F / 2e), France',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-28',
     followUpDate: '2026-12-12',
     salary: '€52,000 – €60,000 / year',
@@ -370,7 +370,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Infrastructure Engineer (Python / Cloud / Docker)',
     contract: 'CDI',
     location: 'Paris (9e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-29',
     followUpDate: '2026-12-13',
     salary: '€55,000 – €65,000 / year',
@@ -384,7 +384,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Engineer (Python / FastAPI)',
     contract: 'CDI',
     location: 'Paris (Station F) • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-26',
     followUpDate: '2026-12-10',
     salary: '€45,000 – €50,000 / year',
@@ -398,7 +398,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Full-Stack Software Engineer (React / Python)',
     contract: 'Alternance',
     location: 'Paris (Station F) • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-25',
     followUpDate: '2026-12-09',
     salary: '€1,600 / month',
@@ -412,7 +412,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Cloud Backend Developer (Python / Docker / AWS)',
     contract: 'CDI',
     location: 'Paris (2e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-24',
     followUpDate: '2026-12-08',
     salary: '€50,000 – €56,000 / year',
@@ -426,7 +426,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Software Engineer (Python / Distributed Systems)',
     contract: 'CDI',
     location: 'Paris (2e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-27',
     followUpDate: '2026-12-11',
     salary: '€55,000 – €65,000 / year',
@@ -440,7 +440,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Backend Engineer (Python / Django / Celery)',
     contract: 'CDI',
     location: 'Paris / Remote Across France',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-28',
     followUpDate: '2026-12-12',
     salary: '€50,000 – €56,000 / year',
@@ -454,7 +454,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Engineer - Core Platform (Node / Python / React)',
     contract: 'CDI',
     location: 'Paris (10e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-23',
     followUpDate: '2026-12-07',
     salary: '€50,000 – €55,000 / year',
@@ -468,7 +468,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Ingénieur Dév Logiciel Cloud & Microservices',
     contract: 'Alternance',
     location: 'Vélizy-Villacoublay (3DS Campus), France',
-    status: 'Screening',
+    status: 'To Apply',
     appliedDate: '2026-11-17',
     followUpDate: '2026-12-03',
     salary: '€1,650 / month (Conventionné)',
@@ -482,7 +482,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Ingénieur Études & Développement Python / Cloud',
     contract: 'Alternance',
     location: 'Paris (La Défense), France',
-    status: 'Screening',
+    status: 'To Apply',
     appliedDate: '2026-11-19',
     followUpDate: '2026-12-04',
     salary: '€1,550 – €1,700 / month',
@@ -496,7 +496,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Consultant Développeur Backend Python / FastAPI',
     contract: 'CDI',
     location: 'Paris (8e), France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-22',
     followUpDate: '2026-12-06',
     salary: '€46,000 – €52,000 / year',
@@ -510,7 +510,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Engineer (React / Python / Cloud)',
     contract: 'CDI',
     location: 'Paris / Lyon / Rennes • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-25',
     followUpDate: '2026-12-09',
     salary: '€45,000 – €50,000 / year',
@@ -524,7 +524,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Consultant Cloud & Architecture (Python / Infrastructure)',
     contract: 'Stage',
     location: 'Paris (La Défense), France',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-20',
     followUpDate: '2026-12-04',
     salary: '€1,600 / month',
@@ -538,7 +538,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Engineer - Flight Analytics & Cloud (Python / Docker)',
     contract: 'Stage',
     location: 'Toulouse / Paris, France • Hybrid',
-    status: 'Applied',
+    status: 'To Apply',
     appliedDate: '2026-11-21',
     followUpDate: '2026-12-05',
     salary: '€1,550 / month',
@@ -552,7 +552,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Software Engineer - Connected Vehicles & IoT APIs',
     contract: 'Alternance',
     location: 'Toulouse / Guyancourt, France • Hybrid',
-    status: 'Alternance',
+    status: 'To Apply',
     appliedDate: '2026-11-18',
     followUpDate: '2026-12-03',
     salary: '€1,600 / month',
@@ -566,7 +566,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Cloud Software Engineer - IoT & Energy Management (Python / AWS)',
     contract: 'Alternance',
     location: 'Grenoble / Rueil-Malmaison • Hybrid',
-    status: 'Alternance',
+    status: 'To Apply',
     appliedDate: '2026-11-19',
     followUpDate: '2026-12-04',
     salary: '€1,650 / month',
@@ -580,7 +580,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Développeur Python Backend (Financial APIs & Data)',
     contract: 'Alternance',
     location: 'Montreuil / Paris Region, France',
-    status: 'Screening',
+    status: 'To Apply',
     appliedDate: '2026-11-16',
     followUpDate: '2026-12-02',
     salary: '€1,700 – €1,850 / month (Conventionné)',
@@ -594,7 +594,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
     role: 'Ingénieur Développement Logiciel Cloud & Microservices (Python)',
     contract: 'Alternance',
     location: 'Fontenay-sous-Bois / Paris, France',
-    status: 'Screening',
+    status: 'To Apply',
     appliedDate: '2026-11-17',
     followUpDate: '2026-12-03',
     salary: '€1,650 – €1,800 / month (Conventionné)',
@@ -607,6 +607,7 @@ const INITIAL_FRANCE_APPLICATIONS = [
 const INITIAL_PARIS_APPLICATIONS = INITIAL_FRANCE_APPLICATIONS;
 
 const STATUS_CONFIG = {
+  'To Apply': { label: 'Target / To Apply', color: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30' },
   'Applied': { label: 'Applied', color: 'bg-blue-500/15 text-blue-400 border-blue-500/30' },
   'Screening': { label: 'Screening / HR', color: 'bg-amber-500/15 text-amber-400 border-amber-500/30' },
   'Tech Interview': { label: 'Tech Interview', color: 'bg-purple-500/15 text-purple-400 border-purple-500/30' },
@@ -1036,9 +1037,10 @@ export default function ApplicationTracker({ onBack }) {
   });
 
   // Calculate Metrics
-  const totalApplied = applications.length;
-  const inInterview = applications.filter(a => a.status === 'Tech Interview' || a.status === 'Final Round').length;
-  const inScreening = applications.filter(a => a.status === 'Screening').length;
+  const totalTracked = applications.length;
+  const toApplyCount = applications.filter(a => a.status === 'To Apply').length;
+  const appliedCount = applications.filter(a => a.status === 'Applied').length;
+  const inInterview = applications.filter(a => a.status === 'Tech Interview' || a.status === 'Final Round' || a.status === 'Screening').length;
   const offers = applications.filter(a => a.status === 'Offer').length;
 
   // ----------------------------------------------------
@@ -1222,20 +1224,20 @@ export default function ApplicationTracker({ onBack }) {
       {/* Analytics Telemetry Ribbon */}
       <div className="max-w-7xl mx-auto my-6 grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
         <div className="p-4 rounded-2xl cyber-glass border border-white/[0.08]">
-          <div className="text-2xl sm:text-3xl font-black font-mono text-white text-glow-red">
-            {totalApplied}
+          <div className="text-2xl sm:text-3xl font-black font-mono text-cyan-400">
+            {toApplyCount}
           </div>
           <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider mt-1">
-            Total Applications
+            Target / Ready To Apply
           </div>
         </div>
 
         <div className="p-4 rounded-2xl cyber-glass border border-white/[0.08]">
-          <div className="text-2xl sm:text-3xl font-black font-mono text-amber-400">
-            {inScreening}
+          <div className="text-2xl sm:text-3xl font-black font-mono text-blue-400">
+            {appliedCount}
           </div>
           <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider mt-1">
-            Screening / HR Calls
+            Submitted (Applied)
           </div>
         </div>
 
@@ -1244,7 +1246,7 @@ export default function ApplicationTracker({ onBack }) {
             {inInterview}
           </div>
           <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider mt-1">
-            Interviews Active
+            Screening & Interviews
           </div>
         </div>
 
@@ -1275,7 +1277,7 @@ export default function ApplicationTracker({ onBack }) {
         {/* Filter Pills */}
         <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
           <span className="text-[10px] font-mono text-neutral-500 uppercase mr-1">STATUS:</span>
-          {['ALL', 'Applied', 'Screening', 'Tech Interview', 'Final Round', 'Offer', 'Rejected'].map((st) => (
+          {['ALL', 'To Apply', 'Applied', 'Screening', 'Tech Interview', 'Final Round', 'Offer', 'Rejected'].map((st) => (
             <button
               key={st}
               onClick={() => {
