@@ -1,8 +1,8 @@
 import React from 'react';
-import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowUp, Lock } from 'lucide-react';
 import { sound } from '../utils/sound';
 
-export default function Footer() {
+export default function Footer({ onOpenTracker }) {
   const scrollToSection = (e, href) => {
     e.preventDefault();
     sound.playClick();
@@ -109,8 +109,20 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto mt-6 sm:mt-8 pt-6 border-t border-white/[0.05] flex flex-col sm:flex-row items-center justify-between text-[10px] sm:text-[11px] font-mono text-neutral-500 gap-2 text-center sm:text-left">
-        <div>
-          © {new Date().getFullYear()} BUDATI SATYA NARENDRA REDDY. ALL RIGHTS RESERVED.
+        <div className="flex items-center gap-2">
+          <span>© {new Date().getFullYear()} BUDATI SATYA NARENDRA REDDY. ALL RIGHTS RESERVED.</span>
+          {onOpenTracker && (
+            <button
+              onClick={() => {
+                sound.playClick();
+                onOpenTracker();
+              }}
+              title="Private Application Portal"
+              className="p-1 rounded text-neutral-600 hover:text-red-500 transition-colors"
+            >
+              <Lock className="w-3 h-3" />
+            </button>
+          )}
         </div>
         <div>
           PARIS, FRANCE // HIGH-PERFORMANCE WEB & DEVOPS

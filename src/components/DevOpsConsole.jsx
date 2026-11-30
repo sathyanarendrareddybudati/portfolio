@@ -5,10 +5,10 @@ import { useLanguage } from '../context/LanguageContext';
 
 const VALID_COMMANDS = [
   'whoami', 'about', 'experience', 'skills', 'projects', 
-  'github', 'education', 'resume', 'contact', 'status', 'deploy', 'docker ps', 'help', 'clear'
+  'github', 'education', 'resume', 'contact', 'status', 'deploy', 'docker ps', 'tracker', 'help', 'clear'
 ];
 
-export default function DevOpsConsole({ onResumeOpen }) {
+export default function DevOpsConsole({ onResumeOpen, onOpenTracker }) {
   const { lang, toggleLanguage, t } = useLanguage();
   const [history, setHistory] = useState([
     { type: 'sys', text: 'SATYA_OS v3.5 (x86_64-apple-darwin-paris)' },
@@ -218,6 +218,21 @@ c559812401ba   react-portal-ui:v3    Up 14 days     0.0.0.0:3000->80/tcp`
 DEVOPS DEPLOYMENT SUCCESSFUL IN 1.84s!`
         });
         sound.playAccess();
+        break;
+
+      case 'tracker':
+      case 'portal':
+      case 'jobs':
+        newHistory.push({
+          type: 'output',
+          text: 'Opening private job & internship application ledger (passcode protected)...'
+        });
+        sound.playAccess();
+        if (onOpenTracker) {
+          setTimeout(() => {
+            onOpenTracker();
+          }, 600);
+        }
         break;
 
       case 'clear':
