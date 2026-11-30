@@ -9,27 +9,41 @@ import {
 } from 'lucide-react';
 import { sound } from '../utils/sound';
 
-const STORAGE_KEY = 'satya_job_tracker_applications_v1';
+const STORAGE_KEY = 'satya_job_tracker_applications_v2';
 const PIN_KEY = 'satya_tracker_auth_pin_v1';
 const DEFAULT_PIN = '0608'; // Default PIN (from satyareddy0608@gmail.com)
 
-const INITIAL_PARIS_APPLICATIONS = [
+const INITIAL_FRANCE_APPLICATIONS = [
   {
     id: 'app-01',
     company: 'Mirakl',
-    role: 'Alternance / Full Stack Developer',
+    role: 'Alternance / Full Stack Developer (APIs & Ecosystem)',
     contract: 'Alternance',
     location: 'Paris (1er), France • Hybrid',
     status: 'Screening',
     appliedDate: '2026-11-20',
     followUpDate: '2026-12-05',
-    salary: '€1,600 / month (Conventionné)',
-    url: 'https://www.mirakl.com/careers',
-    contact: 'Camille Dupont (Technical Recruiter)',
-    notes: 'Strong match with Shopify and e-commerce multi-brand sync background from Zippee. Highlighted Celery, Redis, and React.'
+    salary: '€1,650 / month (Conventionné)',
+    url: 'https://careers.mirakl.com/',
+    contact: 'Mirakl Careers • Welcome to the Jungle',
+    notes: 'Ideal match with Zippee Shopify, Easyecomm, and Loginext brand integrations. Highlighted Celery, Redis, and React.'
   },
   {
     id: 'app-02',
+    company: 'Lemrock',
+    role: 'Full-Stack Software Engineer (Agentic Commerce & APIs)',
+    contract: 'Alternance',
+    location: 'Paris (Station F - 13e) • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-28',
+    followUpDate: '2026-12-10',
+    salary: '€1,600 / month',
+    url: 'https://jobs.stationf.co',
+    contact: 'Station F Job Board • Direct Founders',
+    notes: 'Deeptech agentic commerce & shopping integrations. High synergy with webhook pipelines and real-time event processing.'
+  },
+  {
+    id: 'app-03',
     company: 'Doctolib',
     role: 'Backend Engineer (Python / Node.js)',
     contract: 'CDI',
@@ -37,13 +51,13 @@ const INITIAL_PARIS_APPLICATIONS = [
     status: 'Applied',
     appliedDate: '2026-11-24',
     followUpDate: '2026-12-08',
-    salary: '€48,000 – €54,000 / year',
+    salary: '€50,000 – €55,000 / year',
     url: 'https://careers.doctolib.fr',
-    contact: 'Applied via Welcome to the Jungle',
+    contact: 'Welcome to the Jungle • Talent Acquisition',
     notes: 'Focus on sub-100ms API response times and Elasticsearch query optimization from Careers360.'
   },
   {
-    id: 'app-03',
+    id: 'app-04',
     company: 'Datadog',
     role: 'Cloud Platform & DevOps Intern / Alternant',
     contract: 'Stage',
@@ -51,26 +65,182 @@ const INITIAL_PARIS_APPLICATIONS = [
     status: 'Tech Interview',
     appliedDate: '2026-11-15',
     followUpDate: '2026-12-02',
-    salary: '€1,750 / month',
+    salary: '€1,800 / month',
     url: 'https://www.datadoghq.com/careers',
-    contact: 'Alexandre Martin (Engineering Manager)',
+    contact: 'Datadog Careers • Paris Engineering Hub',
     notes: 'Docker multi-stage builds, Kubernetes pod orchestration and GitHub Actions automated pipelines discussed.'
   },
   {
-    id: 'app-04',
+    id: 'app-05',
+    company: 'Tarmac Technologies',
+    role: 'Backend Engineer (Python / Django)',
+    contract: 'CDI',
+    location: 'Paris (Station F) • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-29',
+    followUpDate: '2026-12-12',
+    salary: '€48,000 – €52,000 / year',
+    url: 'https://jobs.stationf.co',
+    contact: 'Station F Job Board • Engineering Lead',
+    notes: 'Logistics operations tracking. Emphasized -35% order processing latency and MySQL/Redis indexing from Zippee.'
+  },
+  {
+    id: 'app-06',
+    company: 'Partoo',
+    role: 'Fullstack Developer (Python / React)',
+    contract: 'CDI',
+    location: 'Paris (17e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-27',
+    followUpDate: '2026-12-11',
+    salary: '€46,000 – €52,000 / year',
+    url: 'https://www.partoo.co/en/careers/',
+    contact: 'Welcome to the Jungle • Tech Recruitment',
+    notes: 'Direct match with Python/FastAPI backend and React frontend dashboard architecture from Zippee.'
+  },
+  {
+    id: 'app-07',
     company: 'Qonto',
-    role: 'Software Engineer - Microservices',
+    role: 'Software Engineer - Microservices (Python / Go)',
     contract: 'CDI',
     location: 'Paris (9e), France',
     status: 'Applied',
     appliedDate: '2026-11-28',
     followUpDate: '2026-12-12',
-    salary: '€50,000 / year',
+    salary: '€52,000 / year',
     url: 'https://qonto.com/fr/careers',
     contact: 'LinkedIn Easy Apply + Cold InMail',
     notes: 'Mentioned ISEP Paris MSc and financial transaction COD reconciliation architecture.'
+  },
+  {
+    id: 'app-08',
+    company: 'Contentsquare',
+    role: 'Backend / Data Platform Engineer (Python / FastAPI)',
+    contract: 'Alternance',
+    location: 'Paris (8e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-26',
+    followUpDate: '2026-12-10',
+    salary: '€1,700 / month (Conventionné)',
+    url: 'https://contentsquare.com/careers/',
+    contact: 'JobTeaser • ISEP Corporate Partner',
+    notes: 'Digital experience analytics platform. Matched with Elasticsearch fuzzy indexing and high-throughput REST APIs.'
+  },
+  {
+    id: 'app-09',
+    company: 'PayFit',
+    role: 'Backend Software Engineer (Node.js / Python / Microservices)',
+    contract: 'CDI',
+    location: 'Paris / Remote Across France',
+    status: 'Applied',
+    appliedDate: '2026-11-25',
+    followUpDate: '2026-12-09',
+    salary: '€48,000 – €54,000 / year',
+    url: 'https://payfit.com/careers/',
+    contact: 'Welcome to the Jungle • People Team',
+    notes: 'HR-tech unicorn with flexible hybrid/remote policy in France. Microservices communication and automated deployment pipelines.'
+  },
+  {
+    id: 'app-10',
+    company: 'Alan',
+    role: 'Software Engineer - Platform & Product (Python / React)',
+    contract: 'CDI',
+    location: 'Paris / Full Remote France',
+    status: 'Applied',
+    appliedDate: '2026-11-29',
+    followUpDate: '2026-12-13',
+    salary: '€55,000 – €62,000 / year',
+    url: 'https://alan.com/careers',
+    contact: 'Welcome to the Jungle • Direct Tech Careers',
+    notes: 'Leading French health insurance unicorn. Culture of written communication and autonomous technical ownership.'
+  },
+  {
+    id: 'app-11',
+    company: 'Shippeo',
+    role: 'Backend Engineer (Python / Django / Celery)',
+    contract: 'Alternance',
+    location: 'Paris (10e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-23',
+    followUpDate: '2026-12-07',
+    salary: '€1,650 / month',
+    url: 'https://www.shippeo.com/careers',
+    contact: 'JobTeaser • ISEP Career Network',
+    notes: 'Real-time multimodal supply chain visibility. Exact match with Zippee logistics webhook ingestion & Celery background tasks.'
+  },
+  {
+    id: 'app-12',
+    company: 'Back Market',
+    role: 'Full Stack Developer (Python / React / E-commerce)',
+    contract: 'Stage',
+    location: 'Paris / Bordeaux • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-27',
+    followUpDate: '2026-12-11',
+    salary: '€1,600 / month',
+    url: 'https://about.backmarket.com/careers/',
+    contact: 'Welcome to the Jungle • Campus Team',
+    notes: 'Leading French circular economy marketplace. High alignment with multi-brand inventory synchronization and Shopify API pipelines.'
+  },
+  {
+    id: 'app-13',
+    company: 'Swile',
+    role: 'Software Engineer (React / Node / Microservices)',
+    contract: 'CDI',
+    location: 'Paris / Montpellier, France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-22',
+    followUpDate: '2026-12-06',
+    salary: '€48,000 – €52,000 / year',
+    url: 'https://www.swile.co/en-FR/careers',
+    contact: 'Welcome to the Jungle • Engineering Lead',
+    notes: 'Smart employee benefits card & app. Real-time transaction reconciliation & responsive UI dashboards.'
+  },
+  {
+    id: 'app-14',
+    company: 'Thales',
+    role: 'Ingénieur Études et Développement Logiciel Python / Cloud',
+    contract: 'Alternance',
+    location: 'Vélizy / Paris Region, France',
+    status: 'Screening',
+    appliedDate: '2026-11-18',
+    followUpDate: '2026-12-04',
+    salary: '€1,600 – €1,750 / month',
+    url: 'https://www.thalesgroup.com/fr/carrieres',
+    contact: 'JobTeaser • Official ISEP Partnership',
+    notes: 'Official Grande École partner of ISEP Paris. Focus on robust backend architecture, security, and containerization.'
+  },
+  {
+    id: 'app-15',
+    company: 'SFEIR',
+    role: 'Software Craft & Cloud Engineer (Python / FastAPI / Docker)',
+    contract: 'CDI',
+    location: 'Paris / Neuilly-sur-Seine, France',
+    status: 'Applied',
+    appliedDate: '2026-11-21',
+    followUpDate: '2026-12-05',
+    salary: '€45,000 – €50,000 / year',
+    url: 'https://www.sfeir.com/fr/carrieres/',
+    contact: 'JobTeaser / Direct SFEIR Careers',
+    notes: 'Elite tech consulting firm specializing in Cloud, DevOps, and modern Python/Go engineering architectures.'
+  },
+  {
+    id: 'app-16',
+    company: 'Capgemini Engineering',
+    role: 'Software Engineer Intern / Alternant (Python / Microservices / AWS)',
+    contract: 'Stage',
+    location: 'Issy-les-Moulineaux / Paris, France',
+    status: 'Screening',
+    appliedDate: '2026-11-19',
+    followUpDate: '2026-12-03',
+    salary: '€1,600 / month',
+    url: 'https://www.capgemini.com/fr-fr/carrieres/',
+    contact: 'JobTeaser • ISEP Alumni & Campus Recruiter',
+    notes: 'ISEP partner company. End-of-studies internship leading to direct CDI conversion in enterprise cloud software.'
   }
 ];
+
+const INITIAL_PARIS_APPLICATIONS = INITIAL_FRANCE_APPLICATIONS;
 
 const STATUS_CONFIG = {
   'Applied': { label: 'Applied', color: 'bg-blue-500/15 text-blue-400 border-blue-500/30' },
@@ -368,6 +538,20 @@ export default function ApplicationTracker({ onBack }) {
     setIsTailorOpen(false);
   };
 
+  // Reload the curated 16 France tech opportunities
+  const handleReloadCatalog = () => {
+    sound.playClick();
+    if (window.confirm('Reset/reload the 16 curated France opportunities from Welcome to the Jungle, JobTeaser & Station F?')) {
+      sound.playAccess();
+      setApplications(INITIAL_FRANCE_APPLICATIONS);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_FRANCE_APPLICATIONS));
+      } catch {
+        // ignore
+      }
+    }
+  };
+
   // Open Add Modal
   const openAddModal = () => {
     sound.playClick();
@@ -473,10 +657,13 @@ export default function ApplicationTracker({ onBack }) {
 
   // Filtered Applications
   const filteredApps = applications.filter(app => {
+    const query = search.toLowerCase();
     const matchesSearch =
-      app.company.toLowerCase().includes(search.toLowerCase()) ||
-      app.role.toLowerCase().includes(search.toLowerCase()) ||
-      app.notes.toLowerCase().includes(search.toLowerCase());
+      app.company.toLowerCase().includes(query) ||
+      app.role.toLowerCase().includes(query) ||
+      (app.location && app.location.toLowerCase().includes(query)) ||
+      (app.contact && app.contact.toLowerCase().includes(query)) ||
+      (app.notes && app.notes.toLowerCase().includes(query));
 
     const matchesStatus = statusFilter === 'ALL' || app.status === statusFilter;
     const matchesContract = contractFilter === 'ALL' || app.contract === contractFilter;
@@ -627,6 +814,16 @@ export default function ApplicationTracker({ onBack }) {
             />
           </label>
 
+          {/* Reload France Catalog */}
+          <button
+            onClick={handleReloadCatalog}
+            title="Reload 16 curated France opportunities (Welcome to the Jungle, JobTeaser, Station F)"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-cyan-500/20 border border-white/10 text-xs font-mono text-neutral-300 hover:text-cyan-400 transition-all"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span className="hidden md:inline">Sync France Jobs</span>
+          </button>
+
           {/* Lock Button */}
           <button
             onClick={handleLock}
@@ -706,7 +903,7 @@ export default function ApplicationTracker({ onBack }) {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search company, role title, or notes..."
+            placeholder="Search company, tech (Python, React...), platform (JobTeaser, WTTJ)..."
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-xs font-mono text-white placeholder-neutral-500 focus:outline-none focus:border-red-500 transition-colors"
           />
         </div>
@@ -731,6 +928,27 @@ export default function ApplicationTracker({ onBack }) {
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Platform Quick Filter Pills */}
+      <div className="max-w-7xl mx-auto mb-5 flex flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar py-1 relative z-10">
+        <span className="text-[10px] font-mono text-neutral-500 uppercase mr-1">SOURCED FROM:</span>
+        {['ALL', 'JobTeaser', 'Welcome to the Jungle', 'Station F', 'LinkedIn'].map((plat) => (
+          <button
+            key={plat}
+            onClick={() => {
+              sound.playClick();
+              setSearch(plat === 'ALL' ? '' : plat);
+            }}
+            className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold tracking-wider transition-all shrink-0 ${
+              (plat === 'ALL' && !search) || (plat !== 'ALL' && search === plat)
+                ? 'bg-cyan-500 text-black font-extrabold border border-cyan-300'
+                : 'bg-white/[0.03] text-neutral-400 border border-white/[0.06] hover:text-white'
+            }`}
+          >
+            {plat}
+          </button>
+        ))}
       </div>
 
       {/* Applications Cards Grid */}
@@ -811,7 +1029,7 @@ export default function ApplicationTracker({ onBack }) {
                         </div>
                       </div>
 
-                      {/* Location & Salary */}
+                      {/* Location, Salary & Source Platform */}
                       <div className="space-y-1 text-[11px] font-mono text-neutral-400 mb-3">
                         <div className="flex items-center gap-1.5 truncate">
                           <MapPin className="w-3 h-3 text-red-500 shrink-0" />
@@ -821,6 +1039,12 @@ export default function ApplicationTracker({ onBack }) {
                           <div className="flex items-center gap-1.5 truncate text-emerald-400">
                             <DollarSign className="w-3 h-3 shrink-0" />
                             <span className="truncate">{app.salary}</span>
+                          </div>
+                        )}
+                        {app.contact && (
+                          <div className="flex items-center gap-1.5 truncate text-cyan-400/90">
+                            <Building className="w-3 h-3 text-cyan-400 shrink-0" />
+                            <span className="truncate">{app.contact}</span>
                           </div>
                         )}
                       </div>
