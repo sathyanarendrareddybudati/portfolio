@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { sound } from '../utils/sound';
 
-const STORAGE_KEY = 'satya_job_tracker_applications_v2';
+const STORAGE_KEY = 'satya_job_tracker_applications_v3';
 const PIN_KEY = 'satya_tracker_auth_pin_v1';
 const DEFAULT_PIN = '0608'; // Default PIN (from satyareddy0608@gmail.com)
 
@@ -237,6 +237,370 @@ const INITIAL_FRANCE_APPLICATIONS = [
     url: 'https://www.capgemini.com/fr-fr/carrieres/',
     contact: 'JobTeaser • ISEP Alumni & Campus Recruiter',
     notes: 'ISEP partner company. End-of-studies internship leading to direct CDI conversion in enterprise cloud software.'
+  },
+  {
+    id: 'app-17',
+    company: 'ManoMano',
+    role: 'Backend Software Engineer (Python / Microservices)',
+    contract: 'CDI',
+    location: 'Paris (17e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-25',
+    followUpDate: '2026-12-09',
+    salary: '€48,000 – €54,000 / year',
+    url: 'https://www.manomano.com/careers',
+    contact: 'Welcome to the Jungle • Tech Hiring',
+    notes: 'Leading DIY & home e-commerce marketplace. Direct synergy with Zippee multi-brand integrations and catalog APIs.'
+  },
+  {
+    id: 'app-18',
+    company: 'Mistral AI',
+    role: 'Junior Infrastructure & Systems Engineer (Python / Kubernetes)',
+    contract: 'CDI',
+    location: 'Paris (1er), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-29',
+    followUpDate: '2026-12-14',
+    salary: '€55,000 – €65,000 / year',
+    url: 'https://mistral.ai/careers/',
+    contact: 'Direct Careers Portal • Paris HQ',
+    notes: "Europe's flagship frontier AI company based in central Paris. Docker multi-stage builds, K8s orchestration and 99.9% availability."
+  },
+  {
+    id: 'app-19',
+    company: 'BlaBlaCar',
+    role: 'Backend Software Engineer (Python / Microservices)',
+    contract: 'Stage',
+    location: 'Paris (9e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-24',
+    followUpDate: '2026-12-08',
+    salary: '€1,650 / month',
+    url: 'https://www.blablacar.com/careers',
+    contact: 'Welcome to the Jungle • Campus Team',
+    notes: 'Massive scale European mobility platform. High-concurrency REST APIs and sub-100ms response optimization from Careers360.'
+  },
+  {
+    id: 'app-20',
+    company: 'Deezer',
+    role: 'Backend Developer Python (Streaming & Content APIs)',
+    contract: 'Alternance',
+    location: 'Paris (9e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-22',
+    followUpDate: '2026-12-06',
+    salary: '€1,600 / month (Conventionné)',
+    url: 'https://www.deezer.com/careers',
+    contact: 'Welcome to the Jungle • Tech Recruiter',
+    notes: 'Global music streaming platform. Asynchronous Python backend services, Redis caching layers, and high-volume REST APIs.'
+  },
+  {
+    id: 'app-21',
+    company: 'Veepee',
+    role: 'Software Engineer - Order Processing & Supply Chain',
+    contract: 'CDI',
+    location: 'Saint-Denis / Paris, France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-26',
+    followUpDate: '2026-12-10',
+    salary: '€46,000 – €50,000 / year',
+    url: 'https://careers.veepee.com',
+    contact: 'Welcome to the Jungle • Supply Chain Tech',
+    notes: 'Major European flash-sales e-commerce platform. Exact match with Zippee order processing cycle reduction (-35%) and webhooks.'
+  },
+  {
+    id: 'app-22',
+    company: 'Vestiaire Collective',
+    role: 'Backend Engineer (Python / FastAPI / Microservices)',
+    contract: 'CDI',
+    location: 'Paris (2e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-27',
+    followUpDate: '2026-12-11',
+    salary: '€48,000 – €53,000 / year',
+    url: 'https://careers.vestiairecollective.com',
+    contact: 'Welcome to the Jungle • Engineering Team',
+    notes: 'Global luxury circular fashion marketplace. FastAPI microservices, Elasticsearch indexing, and real-time inventory sync.'
+  },
+  {
+    id: 'app-23',
+    company: 'Cdiscount',
+    role: 'Développeur Full Stack (React / Python)',
+    contract: 'Alternance',
+    location: 'Bordeaux / Paris • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-21',
+    followUpDate: '2026-12-05',
+    salary: '€1,550 / month',
+    url: 'https://recrutement.cdiscount.com',
+    contact: 'JobTeaser • Campus Partnerships',
+    notes: 'One of France’s largest e-commerce platforms. Multi-brand administrative portals in React and asynchronous Python APIs.'
+  },
+  {
+    id: 'app-24',
+    company: 'Decathlon Technology',
+    role: 'Cloud Platform & Backend Engineer (Docker / AWS)',
+    contract: 'Stage',
+    location: 'Lille / Paris • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-23',
+    followUpDate: '2026-12-07',
+    salary: '€1,500 / month',
+    url: 'https://recrutement.decathlon.fr/technology',
+    contact: 'JobTeaser • Engineering Campus',
+    notes: "Decathlon's global tech organization. Containerized cloud architectures (Docker, Kubernetes) and AWS serverless computing."
+  },
+  {
+    id: 'app-25',
+    company: 'Dust.tt',
+    role: 'Full-Stack Engineer (TypeScript / Python / AI Agents)',
+    contract: 'CDI',
+    location: 'Paris (Station F / 2e), France',
+    status: 'Applied',
+    appliedDate: '2026-11-28',
+    followUpDate: '2026-12-12',
+    salary: '€52,000 – €60,000 / year',
+    url: 'https://dust.tt/careers',
+    contact: 'Station F Job Board • Founders Direct',
+    notes: 'Premier AI agent workspace startup at Station F. Building connectors to enterprise data systems with high engineering quality.'
+  },
+  {
+    id: 'app-26',
+    company: 'PhotoRoom',
+    role: 'Backend Infrastructure Engineer (Python / Cloud / Docker)',
+    contract: 'CDI',
+    location: 'Paris (9e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-29',
+    followUpDate: '2026-12-13',
+    salary: '€55,000 – €65,000 / year',
+    url: 'https://www.photoroom.com/careers',
+    contact: 'Welcome to the Jungle • Infrastructure Team',
+    notes: 'AI image editing unicorn with millions of daily users. AWS Lambda, S3 pipelines, Docker multi-stage builds, and API performance.'
+  },
+  {
+    id: 'app-27',
+    company: 'Ekie',
+    role: 'Software Engineer (Python / FastAPI)',
+    contract: 'CDI',
+    location: 'Paris (Station F) • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-26',
+    followUpDate: '2026-12-10',
+    salary: '€45,000 – €50,000 / year',
+    url: 'https://ekie.fr',
+    contact: 'Station F Job Board • CTO Direct',
+    notes: 'Legal & employee support platform based at Station F. Async FastAPI microservices, PostgreSQL, and clean REST APIs.'
+  },
+  {
+    id: 'app-28',
+    company: 'Fabriq',
+    role: 'Full-Stack Software Engineer (React / Python)',
+    contract: 'Alternance',
+    location: 'Paris (Station F) • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-25',
+    followUpDate: '2026-12-09',
+    salary: '€1,600 / month',
+    url: 'https://fabriq.eu',
+    contact: 'Station F Job Board • Core Engineering',
+    notes: 'Manufacturing floor digitization SaaS at Station F. Real-time factory telemetry dashboards in React and Python backend.'
+  },
+  {
+    id: 'app-29',
+    company: 'Ledger',
+    role: 'Cloud Backend Developer (Python / Docker / AWS)',
+    contract: 'CDI',
+    location: 'Paris (2e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-24',
+    followUpDate: '2026-12-08',
+    salary: '€50,000 – €56,000 / year',
+    url: 'https://careers.ledger.com',
+    contact: 'Welcome to the Jungle • Security & Cloud Team',
+    notes: 'World leader in digital asset security. High-reliability cloud services on AWS, container security, and CI/CD automation.'
+  },
+  {
+    id: 'app-30',
+    company: 'Pigment',
+    role: 'Backend Software Engineer (Python / Distributed Systems)',
+    contract: 'CDI',
+    location: 'Paris (2e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-27',
+    followUpDate: '2026-12-11',
+    salary: '€55,000 – €65,000 / year',
+    url: 'https://www.gopigment.com/careers',
+    contact: 'Welcome to the Jungle • Tech Talent',
+    notes: 'French business planning unicorn. Real-time distributed data computation engine, sub-second queries, and high concurrency.'
+  },
+  {
+    id: 'app-31',
+    company: 'Pennylane',
+    role: 'Backend Engineer (Python / Django / Celery)',
+    contract: 'CDI',
+    location: 'Paris / Remote Across France',
+    status: 'Applied',
+    appliedDate: '2026-11-28',
+    followUpDate: '2026-12-12',
+    salary: '€50,000 – €56,000 / year',
+    url: 'https://www.pennylane.com/fr/carrieres/',
+    contact: 'Welcome to the Jungle • Engineering Hiring',
+    notes: 'All-in-one financial management & accounting unicorn. Heavy Celery task pipelines, MySQL query tuning, and bank sync APIs.'
+  },
+  {
+    id: 'app-32',
+    company: 'Spendesk',
+    role: 'Software Engineer - Core Platform (Node / Python / React)',
+    contract: 'CDI',
+    location: 'Paris (10e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-23',
+    followUpDate: '2026-12-07',
+    salary: '€50,000 – €55,000 / year',
+    url: 'https://www.spendesk.com/careers',
+    contact: 'Welcome to the Jungle • Tech Recruitment',
+    notes: 'Corporate spend management unicorn. Multi-brand role authorization (RBAC), payment webhooks, and React admin dashboards.'
+  },
+  {
+    id: 'app-33',
+    company: 'Dassault Systèmes',
+    role: 'Ingénieur Dév Logiciel Cloud & Microservices',
+    contract: 'Alternance',
+    location: 'Vélizy-Villacoublay (3DS Campus), France',
+    status: 'Screening',
+    appliedDate: '2026-11-17',
+    followUpDate: '2026-12-03',
+    salary: '€1,650 / month (Conventionné)',
+    url: 'https://careers.3ds.com',
+    contact: 'JobTeaser • Official ISEP Partnership',
+    notes: 'World leader in 3D design & digital mockups. Official ISEP Grande École partner. Cloud backend services and microservices.'
+  },
+  {
+    id: 'app-34',
+    company: 'Sopra Steria',
+    role: 'Ingénieur Études & Développement Python / Cloud',
+    contract: 'Alternance',
+    location: 'Paris (La Défense), France',
+    status: 'Screening',
+    appliedDate: '2026-11-19',
+    followUpDate: '2026-12-04',
+    salary: '€1,550 – €1,700 / month',
+    url: 'https://www.soprasteria.com/carrieres',
+    contact: 'JobTeaser • ISEP University Relations',
+    notes: 'Major European tech consultancy & core ISEP partner. Enterprise API architectures, Docker containers, and CI/CD pipelines.'
+  },
+  {
+    id: 'app-35',
+    company: 'Octo Technology',
+    role: 'Consultant Développeur Backend Python / FastAPI',
+    contract: 'CDI',
+    location: 'Paris (8e), France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-22',
+    followUpDate: '2026-12-06',
+    salary: '€46,000 – €52,000 / year',
+    url: 'https://www.octo.com/carrieres',
+    contact: 'JobTeaser • Tech Craft Team',
+    notes: 'Accenture’s elite software craftsmanship subsidiary in Paris. Clean architecture, TDD, and modern async Python backends.'
+  },
+  {
+    id: 'app-36',
+    company: 'Zenika',
+    role: 'Software Engineer (React / Python / Cloud)',
+    contract: 'CDI',
+    location: 'Paris / Lyon / Rennes • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-25',
+    followUpDate: '2026-12-09',
+    salary: '€45,000 – €50,000 / year',
+    url: 'https://www.zenika.com/jobs',
+    contact: 'JobTeaser • Open Source Team',
+    notes: 'Open source & agile software craft consultancy. Modern JavaScript/React, Python backend APIs, and Docker/Kubernetes.'
+  },
+  {
+    id: 'app-37',
+    company: 'Wavestone',
+    role: 'Consultant Cloud & Architecture (Python / Infrastructure)',
+    contract: 'Stage',
+    location: 'Paris (La Défense), France',
+    status: 'Applied',
+    appliedDate: '2026-11-20',
+    followUpDate: '2026-12-04',
+    salary: '€1,600 / month',
+    url: 'https://www.wavestone.com/fr/carrieres',
+    contact: 'JobTeaser • ISEP Campus Team',
+    notes: 'Leading European consulting firm in digital transition. Cloud infrastructure security, automated deployments, and Docker.'
+  },
+  {
+    id: 'app-38',
+    company: 'Airbus',
+    role: 'Software Engineer - Flight Analytics & Cloud (Python / Docker)',
+    contract: 'Stage',
+    location: 'Toulouse / Paris, France • Hybrid',
+    status: 'Applied',
+    appliedDate: '2026-11-21',
+    followUpDate: '2026-12-05',
+    salary: '€1,550 / month',
+    url: 'https://www.airbus.com/en/careers',
+    contact: 'JobTeaser • Digital Aviation Campus',
+    notes: 'Global aerospace leader. Python data engineering pipelines, Docker containers, and flight telemetry query optimization.'
+  },
+  {
+    id: 'app-39',
+    company: 'Renault Software Factory',
+    role: 'Software Engineer - Connected Vehicles & IoT APIs',
+    contract: 'Alternance',
+    location: 'Toulouse / Guyancourt, France • Hybrid',
+    status: 'Alternance',
+    appliedDate: '2026-11-18',
+    followUpDate: '2026-12-03',
+    salary: '€1,600 / month',
+    url: 'https://www.renaultgroup.com/carrieres',
+    contact: 'JobTeaser • Automotive Tech Campus',
+    notes: 'Renault’s dedicated connected vehicle software factory. High-throughput telemetry webhook ingestion and REST APIs.'
+  },
+  {
+    id: 'app-40',
+    company: 'Schneider Electric',
+    role: 'Cloud Software Engineer - IoT & Energy Management (Python / AWS)',
+    contract: 'Alternance',
+    location: 'Grenoble / Rueil-Malmaison • Hybrid',
+    status: 'Alternance',
+    appliedDate: '2026-11-19',
+    followUpDate: '2026-12-04',
+    salary: '€1,650 / month',
+    url: 'https://www.se.com/fr/fr/about-us/careers/',
+    contact: 'JobTeaser • Global IoT Campus',
+    notes: 'World leader in digital energy management. AWS IoT, Lambda, Python microservices, and asynchronous event streams.'
+  },
+  {
+    id: 'app-41',
+    company: 'BNP Paribas CIB Tech',
+    role: 'Développeur Python Backend (Financial APIs & Data)',
+    contract: 'Alternance',
+    location: 'Montreuil / Paris Region, France',
+    status: 'Screening',
+    appliedDate: '2026-11-16',
+    followUpDate: '2026-12-02',
+    salary: '€1,700 – €1,850 / month (Conventionné)',
+    url: 'https://group.bnpparibas/emploi-carriere',
+    contact: 'JobTeaser • CIB Tech Campus (ISEP Partner)',
+    notes: 'Corporate & Institutional Banking technology. High-reliability Python services, MySQL/Redis caching, and financial data APIs.'
+  },
+  {
+    id: 'app-42',
+    company: 'Société Générale',
+    role: 'Ingénieur Développement Logiciel Cloud & Microservices (Python)',
+    contract: 'Alternance',
+    location: 'Fontenay-sous-Bois / Paris, France',
+    status: 'Screening',
+    appliedDate: '2026-11-17',
+    followUpDate: '2026-12-03',
+    salary: '€1,650 – €1,800 / month (Conventionné)',
+    url: 'https://careers.societegenerale.com',
+    contact: 'JobTeaser • Official ISEP Partnership',
+    notes: 'Leading French international banking group. Official ISEP partner. Microservices, automated CI/CD pipelines, and Kubernetes deployments.'
   }
 ];
 
@@ -930,25 +1294,47 @@ export default function ApplicationTracker({ onBack }) {
         </div>
       </div>
 
-      {/* Platform Quick Filter Pills */}
-      <div className="max-w-7xl mx-auto mb-5 flex flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar py-1 relative z-10">
-        <span className="text-[10px] font-mono text-neutral-500 uppercase mr-1">SOURCED FROM:</span>
-        {['ALL', 'JobTeaser', 'Welcome to the Jungle', 'Station F', 'LinkedIn'].map((plat) => (
-          <button
-            key={plat}
-            onClick={() => {
-              sound.playClick();
-              setSearch(plat === 'ALL' ? '' : plat);
-            }}
-            className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold tracking-wider transition-all shrink-0 ${
-              (plat === 'ALL' && !search) || (plat !== 'ALL' && search === plat)
-                ? 'bg-cyan-500 text-black font-extrabold border border-cyan-300'
-                : 'bg-white/[0.03] text-neutral-400 border border-white/[0.06] hover:text-white'
-            }`}
-          >
-            {plat}
-          </button>
-        ))}
+      {/* Platform & Contract Quick Filter Pills */}
+      <div className="max-w-7xl mx-auto mb-5 flex flex-wrap items-center justify-between gap-3 relative z-10">
+        <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <span className="text-[10px] font-mono text-neutral-500 uppercase mr-1">PLATFORM:</span>
+          {['ALL', 'JobTeaser', 'Welcome to the Jungle', 'Station F', 'LinkedIn'].map((plat) => (
+            <button
+              key={plat}
+              onClick={() => {
+                sound.playClick();
+                setSearch(plat === 'ALL' ? '' : plat);
+              }}
+              className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold tracking-wider transition-all shrink-0 ${
+                (plat === 'ALL' && !search) || (plat !== 'ALL' && search === plat)
+                  ? 'bg-cyan-500 text-black font-extrabold border border-cyan-300'
+                  : 'bg-white/[0.03] text-neutral-400 border border-white/[0.06] hover:text-white'
+              }`}
+            >
+              {plat}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <span className="text-[10px] font-mono text-neutral-500 uppercase mr-1">CONTRACT:</span>
+          {['ALL', 'Alternance', 'Stage', 'CDI'].map((ct) => (
+            <button
+              key={ct}
+              onClick={() => {
+                sound.playClick();
+                setContractFilter(ct);
+              }}
+              className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold tracking-wider transition-all shrink-0 ${
+                contractFilter === ct
+                  ? 'bg-purple-500 text-white shadow-neon-purple-sm border border-purple-300'
+                  : 'bg-white/[0.03] text-neutral-400 border border-white/[0.06] hover:text-white'
+              }`}
+            >
+              {ct}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Applications Cards Grid */}
